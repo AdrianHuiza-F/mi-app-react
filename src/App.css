@@ -1,65 +1,60 @@
 /* ==========================================================================
-   Variables y Estilos Globales
+   1. Variables y Estilos Globales
    ========================================================================== */
 :root {
   --primary: #4f46e5;
   --primary-hover: #4338ca;
   --primary-light: #e0e7ff;
-  --text-main: #0f172a; /* Slate 900 */
-  --text-muted: #475569; /* Slate 600 */
-  --bg-main: #f8fafc; /* Slate 50 
-  --border-color: #e2e8f0;    /* Slate 200 */
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --bg-main: #f8fafc; /* Comentario corregido */
+  --border-color: #e2e8f0;
   --radius-lg: 16px;
   --radius-md: 12px;
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-  --shadow-md:
-    0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-  --shadow-lg:
-    0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
 }
 
 body {
   background-color: var(--bg-main);
   margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
 }
 
 .App {
   max-width: 1200px;
   margin: 0 auto;
   padding: 40px 24px;
-  font-family:
-    "Inter",
-    system-ui,
-    -apple-system,
-    sans-serif;
-  color: var(--text-main);
   display: flex;
   flex-direction: column;
   gap: 32px;
 }
 
 /* ==========================================================================
-   Header & Hero Card
+   2. Cabecera y Pestañas (Tabs)
    ========================================================================== */
-.hero-card {
-  display: grid;
-  grid-template-columns: 1fr;
+.app-header {
+  display: flex;
+  flex-direction: column;
   gap: 24px;
+  background: #ffffff;
   padding: 32px;
   border-radius: var(--radius-lg);
-  background: #ffffff;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-md);
 }
 
 @media (min-width: 768px) {
-  .hero-card {
-    grid-template-columns: 1.2fr 0.8fr;
-    align-items: center;
+  .app-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
   }
 }
 
-.eyebrow {
+.header-titles .eyebrow {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -68,70 +63,52 @@ body {
   margin: 0 0 8px 0;
 }
 
-h1 {
+.header-titles h1 {
   margin: 0;
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--text-main);
 }
 
-.hero-description {
-  margin: 8px 0 0 0;
-  color: var(--text-muted);
-  line-height: 1.6;
-  font-size: 0.95rem;
-}
-
-/* Buscar Usuarios */
-.search-card {
+.view-tabs {
   display: flex;
-  flex-direction: column;
   gap: 8px;
+  background: var(--bg-main);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
 }
 
-.search-card label {
-  font-size: 0.87rem;
+.tab-btn {
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
   font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.tab-btn:hover {
   color: var(--text-main);
 }
 
-.search-card input {
-  width: 100%;
-  padding: 12px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
+.tab-btn.active {
   background: #ffffff;
-  font-size: 0.95rem;
+  color: var(--primary);
   box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease;
-  box-sizing: border-box;
-}
-
-.search-card input:focus,
-.user-form input:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
 }
 
 /* ==========================================================================
-   Layout Principal (Grids)
+   3. Paneles y Layout de Vistas
    ========================================================================== */
-.content-grid {
-  display: grid;
-  gap: 32px;
-  grid-template-columns: 1fr;
+.view-container {
+  min-height: 400px;
 }
 
-@media (min-width: 1024px) {
-  .content-grid {
-    grid-template-columns: 1fr 1.4fr;
-  }
-}
-
-.form-panel,
-.list-panel {
+.panel {
   background: #ffffff;
   padding: 32px;
   border-radius: var(--radius-lg);
@@ -141,49 +118,69 @@ h1 {
   flex-direction: column;
 }
 
-.section-header {
+.form-view-panel {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.panel-header-flex {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   margin-bottom: 24px;
 }
 
+@media (min-width: 768px) {
+  .panel-header-flex {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .panel-header-flex .search-card {
+    min-width: 300px;
+  }
+}
+
+.panel-header-flex h2,
 .section-header h2 {
   margin: 0;
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--text-main);
 }
 
+.panel-header-flex p,
 .section-header p {
   margin: 6px 0 0;
   font-size: 0.9rem;
   color: var(--text-muted);
 }
 
+.section-header {
+  margin-bottom: 24px;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* ==========================================================================
-  Formularios e Inputs
+   4. Formularios, Inputs y Búsqueda
    ========================================================================== */
-.search-card input {
+.search-card input,
+.user-form input {
   width: 100%;
   padding: 12px 16px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
-  background: #f1f5f9; 
+  background: #f1f5f9;
   font-size: 0.95rem;
   color: var(--text-main);
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04); 
-  transition: all 0.2s ease;
-  box-sizing: border-box;
-}
-
-.user-form input {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  font-size: 0.95rem;
-  color: var(--text-main);
-  background: #f1f5f9; 
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04); 
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
   transition: all 0.2s ease;
   box-sizing: border-box;
 }
@@ -196,28 +193,41 @@ h1 {
   box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
 }
 
-
-.user-form input::placeholder,
-.search-card input::placeholder {
-  color: #64748b; 
+.search-card input::placeholder,
+.user-form input::placeholder {
+  color: #64748b;
 }
-/* Checkbox */
+
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.user-form div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.user-form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 .checkbox-label {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--text-main);
+  flex-direction: row !important;
   cursor: pointer;
-  margin-top: 4px;
 }
 
 .checkbox-label input[type="checkbox"] {
   width: 16px;
   height: 16px;
   accent-color: var(--primary);
-  cursor: pointer;
+  box-shadow: none;
 }
 
 .field-error {
@@ -227,58 +237,8 @@ h1 {
 }
 
 /* ==========================================================================
-   Botones y Acciones
+   5. Tablas y Paginación
    ========================================================================== */
-.form-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.form-actions button {
-  flex: 1;
-  padding: 12px 20px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  border: none;
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-align: center;
-}
-
-.form-actions button[type="submit"] {
-  background: var(--primary);
-  color: #ffffff;
-}
-
-.form-actions button[type="submit"]:hover:not(:disabled) {
-  background: var(--primary-hover);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-}
-
-.form-actions button[type="button"] {
-  background: #f1f5f9;
-  color: #475569;
-  border: 1px solid var(--border-color);
-}
-
-.form-actions button[type="button"]:hover:not(:disabled) {
-  background: #e2e8f0;
-}
-
-.form-actions button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* ==========================================================================
-   Tablas y Listados
-   ========================================================================== */
-.list-panel {
-  overflow-x: auto;
-}
-
 .user-table {
   width: 100%;
   border-collapse: separate;
@@ -303,22 +263,14 @@ h1 {
   letter-spacing: 0.05em;
 }
 
-.user-table tbody tr {
-  transition: background-color 0.15s ease;
-}
-
 .user-table tbody tr:hover {
   background-color: #f8fafc;
 }
 
-.user-table tbody tr.inactive {
-  background-color: #fdfdfd;
-}
 .user-table tbody tr.inactive td {
   color: #94a3b8;
 }
 
-/* Botones de la Tabla */
 .user-table button {
   padding: 8px 14px;
   font-size: 0.85rem;
@@ -350,41 +302,13 @@ h1 {
   color: #ffffff;
 }
 
-/* ==========================================================================
-   Paginación y Alertas
-   ========================================================================== */
 .pagination {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin-top: auto;
   padding-top: 16px;
   border-top: 1px solid var(--border-color);
-}
-
-.pagination button {
-  padding: 10px 16px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  border: 1px solid var(--border-color);
-  background: #ffffff;
-  color: var(--text-muted);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease;
-}
-
-.pagination button:hover:not(:disabled) {
-  background: #f8fafc;
-  color: var(--text-main);
-  border-color: #cbd5e1;
-}
-
-.pagination button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
 }
 
 .pagination span {
@@ -393,7 +317,119 @@ h1 {
   color: var(--text-muted);
 }
 
-/* Mensajes de Feedback de Operaciones */
+/* ==========================================================================
+   6. Botones Genéricos (Button.jsx)
+   ========================================================================== */
+.ui-btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ui-btn-primary {
+  background: var(--primary);
+  color: white;
+}
+.ui-btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.ui-btn-secondary {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: var(--border-color);
+}
+.ui-btn-secondary:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.ui-btn-danger {
+  background: #ef4444;
+  color: white;
+}
+.ui-btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+/* ==========================================================================
+   7. Modal y Alertas
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 24px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  background: var(--bg-main);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.alerts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .message-box {
   padding: 14px 16px;
   border-radius: var(--radius-md);
@@ -416,10 +452,146 @@ h1 {
   border: 1px solid #fecaca;
 }
 
-.loading-overlay {
-  padding: 24px;
-  text-align: center;
-  font-size: 0.95rem;
+/* 1. Forzar color visible en todos los textos y títulos */
+h1, h2, h3, h4, label {
+  color: var(--text-main);
+  margin-top: 0;
+}
+
+p {
   color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* 2. Estilizar los botones nativos dentro del TodoForm */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form-actions button {
+  flex: 1;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+/* Botón de "Agregar / Guardar" */
+.form-actions button[type="submit"] {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.form-actions button[type="submit"]:hover:not(:disabled) {
+  background: var(--primary-hover);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  transform: translateY(-1px); /* Pequeño efecto de elevación */
+}
+
+/* Botón de "Cancelar" */
+.form-actions button[type="button"] {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid var(--border-color);
+}
+
+.form-actions button[type="button"]:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.form-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 3. Asegurar que los labels del formulario se vean bien */
+.user-form label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* ==========================================================================
+   9. Notificaciones Toast (Flotantes)
+   ========================================================================== */
+.toast-wrapper {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 9999;
+  pointer-events: none; /* Permite hacer clic a través del contenedor... */
+}
+
+.toast-container {
+  pointer-events: auto; /* ...pero hace clickeable el toast individual */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  min-width: 300px;
+  border-left: 4px solid transparent;
+}
+
+.toast-success {
+  border-left-color: #10b981;
+}
+
+.toast-success .toast-icon {
+  color: #10b981;
+}
+
+.toast-error {
+  border-left-color: #ef4444;
+}
+
+.toast-error .toast-icon {
+  color: #ef4444;
+}
+
+.toast-message {
+  margin: 0 !important; /* Fuerza a sobreescribir estilos globales de <p> */
   font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  flex: 1;
+}
+
+.toast-close {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.toast-close:hover {
+  background: #f1f5f9;
+  color: var(--text-main);
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
 }
