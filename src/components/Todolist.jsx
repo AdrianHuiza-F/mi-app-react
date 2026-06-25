@@ -27,8 +27,8 @@ export default function TodoList({ todos, onDelete, onEdit, loading }) {
               <button className="edit-button" onClick={() => onEdit(user)} disabled={!user.is_active}>
                 Editar
               </button>
-              <button className="delete-button" onClick={() => onDelete(user.id)} disabled={!user.is_active}>
-                Inactivar
+              <button className="delete-button" onClick={() => onDelete(user)} disabled={!user.is_active}>
+                Eliminar
               </button>
             </td>
           </tr>
